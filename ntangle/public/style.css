@@ -1,0 +1,198 @@
+:root {
+  --bg-color: #000000;
+  --surface-color: #1c1c1e;
+  --surface-active: #2c2c2e;
+  --accent-color: #0A84FF;
+  --danger-color: #FF453A;
+  --text-primary: #ffffff;
+  --text-secondary: #8e8e93;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+/* Top bar for Battery & Sleep */
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.battery-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.battery-status.charging {
+  color: #32D74B;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.icon-btn:active {
+  transform: scale(0.9);
+  background-color: var(--surface-active);
+}
+.icon-btn.danger:active {
+  color: var(--danger-color);
+}
+
+.header {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.header p {
+  margin: 0.2rem 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Row for System Controls */
+.row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+}
+
+/* Main Media Container */
+.media-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--surface-color);
+  border-radius: 30px;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.playback-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0;
+  background-color: rgba(255,255,255, 0.03);
+}
+
+/* Standard Control Buttons */
+.control-btn {
+  background: none;
+  border: none;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 0.1s, background-color 0.1s;
+}
+
+/* Shapes & Specifics */
+.control-btn.small-square {
+  flex: 1;
+  aspect-ratio: 1;
+  background-color: var(--surface-color);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.control-btn.rectangular-top,
+.control-btn.rectangular-bottom {
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.control-btn.rectangular-top:active,
+.control-btn.rectangular-bottom:active,
+.control-btn.small-square:active,
+.control-btn.nav-btn:active,
+.control-btn:active {
+  background-color: var(--surface-active);
+}
+
+.control-btn.primary {
+  width: 80px;
+  height: 80px;
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.5), 0 10px 20px rgba(0,0,0,0.5);
+  transition: transform 0.1s;
+}
+
+.control-btn.primary:active {
+  transform: scale(0.92);
+  background-color: #e0e0e0;
+}
+
+.control-btn.nav-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+.control-btn.nav-btn:active {
+  transform: scale(0.9);
+}
+
+
