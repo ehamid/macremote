@@ -3,7 +3,8 @@
 A completely local, free Progressive Web App (PWA) built to control your Macbook's media, volume, and basic functions remotely from any device on your local network. 
 
 ## Features
-- **Media Controls:** Natively play/pause and skip tracks using physical global media key emulation (via `nowplaying-cli`). Works even when the media application is in the background!
+- **Media Controls:** Natively play/pause (via `nowplaying-cli`) and fast forward / rewind video in your browser using Left/Right arrow key simulation.
+- **Keyboard & Remote Login:** Type text and passwords remotely, press Enter to unlock/log in to your Mac after sleep, wake the screen with one tap, or use dedicated Space and Backspace keys. Includes password masking toggle for privacy.
 - **Volume & Brightness:** Turn the volume and brightness up/down instantly. Includes a quick mute toggle.
 - **Sleep:** Put your Mac to sleep remotely.
 - **Battery Status:** Monitor your MacBook's real-time battery percentage and charging state right from the remote.
@@ -13,6 +14,7 @@ A completely local, free Progressive Web App (PWA) built to control your Macbook
 - **Node.js**: The backend is powered by a minimalist Express server.
 - **Homebrew**: Used to install the native media-key handler.
 - **nowplaying-cli**: Required for the Global Media Keys to function. Install with `brew install nowplaying-cli`. Note: macOS requires you to accept the Xcode Developer Agreement (`sudo xcodebuild -license accept`) before this tool can be installed.
+- **macOS Accessibility Permission**: Needed for keyboard simulation (text input, Enter, arrow keys, and brightness). If prompted, allow your terminal app (Terminal, iTerm, or Ghostty) in **System Settings > Privacy & Security > Accessibility**.
 
 ## Getting Started
 1. Clone this repository to your Macbook.

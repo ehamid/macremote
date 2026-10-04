@@ -1,12 +1,12 @@
 const express = require('express');
-const { exec } = require('child_process');
+const { exec, execFile } = require('child_process');
 const path = require('path');
 const os = require('os');
 
 const app = express();
 const PORT = 3000;
 
-
+app.use(express.json());
 // Serve the static frontend PWA
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -60,12 +60,13 @@ app.post('/api/play-pause', (req, res) => {
   runCommand(`nowplaying-cli togglePlayPause`, res);
 });
 
+// Fast-forward / rewind using Left and Right Arrow keys
 app.post('/api/skip-back', (req, res) => {
-  runCommand(`nowplaying-cli previous`, res);
+  runCommand(`osascript -e 'tell application "System Events" to key code 123'`, res);
 });
 
 app.post('/api/skip-fwd', (req, res) => {
-  runCommand(`nowplaying-cli next`, res);
+  runCommand(`osascript -e 'tell application "System Events" to key code 124'`, res);
 });
 
 // System Controls
@@ -79,6 +80,57 @@ app.post('/api/brightness-down', (req, res) => {
 
 app.post('/api/sleep', (req, res) => {
   runCommand(`pmset sleepnow`, res);
+});
+
+// Keyboard & Input Controls (text input, enter, login after sleep)
+app.post('/api/type', (req, res) => {
+  const { text = '', pressEnter = false } = req.body || {};
+  
+  // Wake display if sleeping so keystrokes register
+  exec('caffeinate -u -t 2');
+
+  const args = [];
+  if (text && typeof text === 'string' && text.length > 0) {
+    const escaped = text.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    args.push('-e', `tell application "System Events" to keystroke "${escaped}"`);
+  }
+  if (pressEnter) {
+    args.push('-e', `tell application "System Events" to key code 36`);
+  }
+
+  if (args.length === 0) {
+    return res.json({ success: true });
+  }
+
+  execFile('osascript', args, (error) => {
+    if (error) {
+      console.error(`Error typing: ${error.message}`);
+      return res.status(500).json({ success: false, error: error.message });
+    }
+    res.json({ success: true });
+  });
+});
+
+app.post('/api/key/enter', (req, res) => {
+  exec('caffeinate -u -t 2');
+  runCommand(`osascript -e 'tell application "System Events" to key code 36'`, res);
+});
+
+app.post('/api/key/space', (req, res) => {
+  runCommand(`osascript -e 'tell application "System Events" to key code 49'`, res);
+});
+
+app.post('/api/key/backspace', (req, res) => {
+  runCommand(`osascript -e 'tell application "System Events" to key code 51'`, res);
+});
+
+app.post('/api/wake', (req, res) => {
+  exec('caffeinate -u -t 2', (error) => {
+    if (error) {
+      return res.status(500).json({ success: false, error: error.message });
+    }
+    res.json({ success: true });
+  });
 });
 
 

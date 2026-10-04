@@ -93,7 +93,7 @@
                 </button>
 
                 <div class="playback-row">
-                    <button id="btn-skip-back" class="control-btn nav-btn">
+                    <button id="btn-skip-back" class="control-btn nav-btn" title="Rewind" aria-label="Rewind">
                         <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2"
                             fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 19 2 12 11 5 11 19"></polygon>
@@ -101,14 +101,14 @@
                         </svg>
                     </button>
 
-                    <button id="btn-play-pause" class="control-btn primary">
+                    <button id="btn-play-pause" class="control-btn primary" title="Play / Pause" aria-label="Play or Pause">
                         <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2"
                             fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="5 3 19 12 5 21 5 3"></polygon>
                         </svg>
                     </button>
 
-                    <button id="btn-skip-fwd" class="control-btn nav-btn">
+                    <button id="btn-skip-fwd" class="control-btn nav-btn" title="Fast Forward" aria-label="Fast Forward">
                         <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2"
                             fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="13 19 22 12 13 5 13 19"></polygon>
@@ -126,12 +126,69 @@
                 </button>
             </div>
 
+            <!-- Keyboard & Login Section -->
+            <div class="keyboard-container">
+                <div class="keyboard-header">
+                    <div class="keyboard-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                            <line x1="6" y1="8" x2="6" y2="8"></line>
+                            <line x1="10" y1="8" x2="10" y2="8"></line>
+                            <line x1="14" y1="8" x2="14" y2="8"></line>
+                            <line x1="18" y1="8" x2="18" y2="8"></line>
+                            <line x1="6" y1="12" x2="6" y2="12"></line>
+                            <line x1="10" y1="12" x2="10" y2="12"></line>
+                            <line x1="14" y1="12" x2="14" y2="12"></line>
+                            <line x1="18" y1="12" x2="18" y2="12"></line>
+                            <line x1="7" y1="16" x2="17" y2="16"></line>
+                        </svg>
+                        <span>Keyboard</span>
+                    </div>
+                    <button type="button" id="btn-wake" class="text-pill-btn" title="Wake Mac display from sleep">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                            <line x1="12" y1="2" x2="12" y2="12"></line>
+                        </svg>
+                        <span>Wake Screen</span>
+                    </button>
+                </div>
 
+                <form id="keyboard-form" class="keyboard-form">
+                    <div class="input-wrapper">
+                        <input type="password" id="keyboard-input" placeholder="Type text or password..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+                        <button type="button" id="btn-toggle-mask" class="input-action-btn" title="Toggle password mask" aria-label="Toggle password visibility">
+                            <svg id="eye-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="keyboard-keys-row">
+                        <button type="button" id="btn-key-space" class="control-btn key-btn" title="Space">Space</button>
+                        <button type="button" id="btn-key-backspace" class="control-btn key-btn" title="Backspace" aria-label="Backspace">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                                <line x1="18" y1="9" x2="12" y2="15"></line>
+                                <line x1="12" y1="9" x2="18" y2="15"></line>
+                            </svg>
+                        </button>
+                        <button type="button" id="btn-key-send" class="control-btn key-btn" title="Send text only">Send</button>
+                        <button type="submit" id="btn-key-enter" class="control-btn key-btn highlight" title="Send text and press Enter">
+                            <span>Enter</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 10 4 15 9 20"></polyline>
+                                <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
 
         </div>
     </div>
 
-    <script src="/script.js?v=2"></script>
+    <script src="/script.js?v=5"></script>
 </body>
 
 </html>

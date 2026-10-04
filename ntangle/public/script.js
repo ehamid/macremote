@@ -27,11 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.getElementById(btnId);
         if (!btn) return;
         
+        const removeActive = () => btn.classList.remove('active');
+
         btn.addEventListener('pointerdown', (e) => {
             e.preventDefault(); 
+            btn.classList.add('active');
             triggerHaptic();
             fetch(endpoint, { method: 'POST' }).catch(console.error);
         });
+
+        btn.addEventListener('pointerup', removeActive);
+        btn.addEventListener('pointerleave', removeActive);
+        btn.addEventListener('pointercancel', removeActive);
     };
 
     // Attach endpoints
@@ -45,6 +52,90 @@ document.addEventListener('DOMContentLoaded', () => {
     
     attachButtonEvent('btn-brightness-up', '/api/brightness-up');
     attachButtonEvent('btn-brightness-down', '/api/brightness-down');
+
+    // Keyboard & Text Input
+    const keyboardInput = document.getElementById('keyboard-input');
+    const keyboardForm = document.getElementById('keyboard-form');
+    
+    const sendKey = async (endpoint, body = {}) => {
+        triggerHaptic();
+        try {
+            await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+        } catch (e) {
+            console.error('Key send err:', e);
+        }
+    };
+
+    if (keyboardForm && keyboardInput) {
+        // Form submit (hitting Return on phone's virtual keyboard)
+        keyboardForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = keyboardInput.value;
+            sendKey('/api/type', { text, pressEnter: true });
+            keyboardInput.value = '';
+            keyboardInput.blur();
+        });
+
+        // Dedicated Enter button
+        const enterBtn = document.getElementById('btn-key-enter');
+        if (enterBtn) {
+            enterBtn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                enterBtn.classList.add('active');
+                const text = keyboardInput.value;
+                sendKey('/api/type', { text, pressEnter: true });
+                keyboardInput.value = '';
+                keyboardInput.blur();
+            });
+            const removeActive = () => enterBtn.classList.remove('active');
+            enterBtn.addEventListener('pointerup', removeActive);
+            enterBtn.addEventListener('pointerleave', removeActive);
+            enterBtn.addEventListener('pointercancel', removeActive);
+        }
+
+        // Dedicated Send button (text only without enter)
+        const sendBtn = document.getElementById('btn-key-send');
+        if (sendBtn) {
+            sendBtn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                sendBtn.classList.add('active');
+                const text = keyboardInput.value;
+                if (text) {
+                    sendKey('/api/type', { text, pressEnter: false });
+                    keyboardInput.value = '';
+                }
+            });
+            const removeActive = () => sendBtn.classList.remove('active');
+            sendBtn.addEventListener('pointerup', removeActive);
+            sendBtn.addEventListener('pointerleave', removeActive);
+            sendBtn.addEventListener('pointercancel', removeActive);
+        }
+
+        // Toggle password mask button
+        const toggleMaskBtn = document.getElementById('btn-toggle-mask');
+        const eyeIcon = document.getElementById('eye-icon');
+        if (toggleMaskBtn && eyeIcon) {
+            toggleMaskBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                triggerHaptic();
+                if (keyboardInput.type === 'password') {
+                    keyboardInput.type = 'text';
+                    eyeIcon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+                } else {
+                    keyboardInput.type = 'password';
+                    eyeIcon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+                }
+            });
+        }
+    }
+
+    attachButtonEvent('btn-key-space', '/api/key/space');
+    attachButtonEvent('btn-key-backspace', '/api/key/backspace');
+    attachButtonEvent('btn-wake', '/api/wake');
     
     // Sleep with confirmation to prevent accidents
     const sleepBtn = document.getElementById('btn-sleep');
